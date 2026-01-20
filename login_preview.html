@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Education Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-gradient-to-br from-blue-500 to-purple-600 min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-md">
+        <!-- Login Card -->
+        <div class="bg-white rounded-2xl shadow-2xl p-8">
+            <!-- Logo/Header -->
+            <div class="text-center mb-8">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-blue-500 rounded-full mb-4">
+                    <i data-lucide="graduation-cap" class="h-8 w-8 text-white"></i>
+                </div>
+                <h1 class="text-3xl font-bold text-gray-900">EduPortal</h1>
+                <p class="text-gray-500 mt-2">Welcome back! Please login to your account.</p>
+            </div>
+
+            <!-- Sample Success Message (hidden by default) -->
+            <div id="successMessage" class="hidden mb-4 p-4 rounded-lg bg-green-100 text-green-700">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="check-circle" class="h-5 w-5"></i>
+                    <span>Registration successful! Please log in.</span>
+                </div>
+            </div>
+
+            <!-- Sample Error Message (hidden by default) -->
+            <div id="errorMessage" class="hidden mb-4 p-4 rounded-lg bg-red-100 text-red-700">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="alert-circle" class="h-5 w-5"></i>
+                    <span>Invalid username or password.</span>
+                </div>
+            </div>
+
+            <!-- Login Form -->
+            <form onsubmit="handleLogin(event)">
+                <div class="space-y-4">
+                    <!-- Username Field -->
+                    <div>
+                        <label for="username" class="block text-sm font-medium text-gray-700 mb-2">
+                            Username
+                        </label>
+                        <input 
+                            type="text" 
+                            id="username" 
+                            name="username"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            placeholder="Username"
+                            required
+                        >
+                    </div>
+
+                    <!-- Password Field -->
+                    <div>
+                        <label for="password" class="block text-sm font-medium text-gray-700 mb-2">
+                            Password
+                        </label>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            placeholder="Password"
+                            required
+                        >
+                    </div>
+
+                    <!-- Remember Me & Forgot Password -->
+                    <div class="flex items-center justify-between">
+                        <label class="flex items-center cursor-pointer">
+                            <input type="checkbox" class="rounded border-gray-300 text-blue-500 focus:ring-blue-500">
+                            <span class="ml-2 text-sm text-gray-600">Remember me</span>
+                        </label>
+                        <a href="#" class="text-sm text-blue-600 hover:text-blue-700">Forgot password?</a>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-4 rounded-lg transition duration-200 flex items-center justify-center gap-2">
+                        <i data-lucide="log-in" class="h-5 w-5"></i>
+                        <span>Sign In</span>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Divider -->
+            <div class="relative my-6">
+                <div class="absolute inset-0 flex items-center">
+                    <div class="w-full border-t border-gray-300"></div>
+                </div>
+                <div class="relative flex justify-center text-sm">
+                    <span class="px-2 bg-white text-gray-500">OR</span>
+                </div>
+            </div>
+
+            <!-- Register Link -->
+            <div class="text-center">
+                <p class="text-gray-600">Don't have an account? 
+                    <a href="register_preview.html" class="text-blue-600 hover:text-blue-700 font-semibold">Sign up</a>
+                </p>
+            </div>
+
+            <!-- Demo Credentials -->
+            <div class="mt-6 p-4 bg-gray-50 rounded-lg border border-gray-200">
+                <p class="text-sm font-semibold text-gray-700 mb-2">Demo Credentials:</p>
+                <div class="space-y-1 text-xs text-gray-600">
+                    <p class="flex justify-between items-center">
+                        <span><strong>Admin:</strong> admin / admin123</span>
+                        <button onclick="fillCredentials('admin', 'admin123')" class="text-blue-600 hover:text-blue-700 text-xs underline">Use</button>
+                    </p>
+                    <p class="flex justify-between items-center">
+                        <span><strong>Teacher:</strong> teacher / teacher123</span>
+                        <button onclick="fillCredentials('teacher', 'teacher123')" class="text-blue-600 hover:text-blue-700 text-xs underline">Use</button>
+                    </p>
+                    <p class="flex justify-between items-center">
+                        <span><strong>Student:</strong> student / student123</span>
+                        <button onclick="fillCredentials('student', 'student123')" class="text-blue-600 hover:text-blue-700 text-xs underline">Use</button>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="text-center mt-6 text-white text-sm">
+            <p>&copy; 2026 EduPortal. All rights reserved.</p>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        
+        function fillCredentials(username, password) {
+            document.getElementById('username').value = username;
+            document.getElementById('password').value = password;
+        }
+        
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            // Simulate login validation
+            const validCredentials = {
+                'admin': 'admin123',
+                'teacher': 'teacher123',
+                'student': 'student123'
+            };
+            
+            if (validCredentials[username] === password) {
+                // Show success message
+                document.getElementById('errorMessage').classList.add('hidden');
+                document.getElementById('successMessage').classList.remove('hidden');
+                document.getElementById('successMessage').querySelector('span').textContent = `Welcome back, ${username}!`;
+                lucide.createIcons();
+                
+                // Redirect based on role after 1 second
+                setTimeout(() => {
+                    if (username === 'admin') {
+                        window.location.href = 'admin_dashboard_preview.html';
+                    } else if (username === 'teacher') {
+                        window.location.href = 'teacher_dashboard_preview.html';
+                    } else if (username === 'student') {
+                        window.location.href = 'student_dashboard_preview.html';
+                    }
+                }, 1000);
+            } else {
+                // Show error message
+                document.getElementById('successMessage').classList.add('hidden');
+                document.getElementById('errorMessage').classList.remove('hidden');
+                lucide.createIcons();
+            }
+        }
+    </script>
+</body>
+</html>
